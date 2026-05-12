@@ -22,7 +22,10 @@
 
 ## Domain Behavior Guardrails
 
-1. **[2026-05-12] Sentetik veri**
+1. **[2026-05-12] EDA istatistikleri train-only**
+   Do instead: `.agent/rules/data-handling-rules.md` — null/dup/`describe`/hedef dağılımı yalnızca `train`; testte şema ve satır sayısı.
+
+2. **[2026-05-12] Sentetik veri**
    Do instead: EDA ve leakage kontrollerinde sentetik uyarıyı göz önünde bulundur (`[[Synthetic tabular dataset caveat]]`).
 
 ## User Directives
