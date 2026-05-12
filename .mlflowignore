@@ -1,0 +1,9 @@
+# Exclude bulky or sensitive paths from MLflow artifact uploads when logging directories
+.venv/
+__pycache__/
+.git/
+graphify-out/
+playground-series-s6e2/
+*.zip
+.env
+*.csv

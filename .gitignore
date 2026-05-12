@@ -1,0 +1,9 @@
+playground-series-s6e2
+playground-series-s6e2.zip
+.agent
+graphify-out/
+.venv/
+.kiro/
+__pycache__/
+*.py[cod]
+.pytest_cache/
