@@ -1,0 +1,14 @@
+feature,analysis_role,unique_values,missing,medical_modeling_note
+Age,continuous,42,0,Patient age in years; nonlinear cardiovascular risk proxy.
+Sex,categorical/ordinal,2,0,Binary sex coding in source data; inspect subgroup prevalence but avoid causal interpretation.
+Chest pain type,categorical/ordinal,4,0,Ordinal-like chest pain category; strong symptom-pattern candidate.
+BP,continuous,66,0,Resting blood pressure; check physiological plausibility and interaction with age/cholesterol.
+Cholesterol,continuous,150,0,Serum cholesterol; inspect tails and weak/strong target shifts.
+FBS over 120,categorical/ordinal,2,0,Fasting blood sugar > 120 mg/dl; binary metabolic risk indicator.
+EKG results,categorical/ordinal,3,0,Resting electrocardiogram category; possible cardiac abnormality proxy.
+Max HR,continuous,93,0,Maximum heart rate achieved; age-normalized exercise capacity candidate.
+Exercise angina,categorical/ordinal,2,0,Exercise-induced angina; symptom under stress and strong leakage-audit candidate only if post-outcome.
+ST depression,continuous,66,0,Exercise-induced ST depression; stress-response marker.
+Slope of ST,categorical/ordinal,3,0,Slope of peak exercise ST segment; ordinal stress-test marker.
+Number of vessels fluro,categorical/ordinal,4,0,Major vessels observed by fluoroscopy; highly diagnostic and availability/leakage-sensitive.
+Thallium,categorical/ordinal,3,0,Thallium stress test category; diagnostic-test feature and availability/leakage-sensitive.

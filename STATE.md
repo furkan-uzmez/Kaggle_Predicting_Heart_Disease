@@ -1,7 +1,7 @@
 # Proje durumu (implementation plan)
 
-**Kaynak:** `implemantation_plan.md`  
-**Son güncelleme:** 2026-05-12  
+**Kaynak:** `implemantation_plan.md`
+**Son güncelleme:** 2026-05-14
 
 ---
 
@@ -9,10 +9,10 @@
 
 | Metrik | Değer |
 |--------|--------|
-| **Şu anki görev** | Task 2 — Deep Feature Analysis |
-| **Tamamlanan görevler** | 2 / 11 (Task 0, Task 1) |
-| **Kalan görevler** | 9 (Task 2–10) |
-| **Kabaca ilerleme** | ~18% |
+| **Şu anki görev** | Task 3 — Target Analysis & Class Balance |
+| **Tamamlanan görevler** | 3 / 11 (Task 0, Task 1, Task 2) |
+| **Kalan görevler** | 8 (Task 3–10) |
+| **Kabaca ilerleme** | ~27% |
 
 ---
 
@@ -22,7 +22,7 @@
 |-----|--------|------|--------|
 | Pre-phase | **Task 0** | MLflow & tracking utilities | Done |
 | Phase 1 — EDA | **Task 1** | Veri yükleme ve ilk değerlendirme | Done |
-| Phase 1 | **Task 2** | Derin feature analizi | Todo |
+| Phase 1 | **Task 2** | Derin feature analizi | Done |
 | Phase 1 | **Task 3** | Target / sınıf dengesi | Todo |
 | Phase 2 | **Task 4** | Preprocessing pipeline | Todo |
 | Phase 2 | **Task 5** | Feature engineering | Todo |
@@ -42,13 +42,15 @@
 | `notebooks/01_eda_exploration.ipynb` | Var (Task 1) |
 | `notebooks/02_feature_engineering.ipynb` … `06_…` | Yok → Task 2–6 |
 | `src/preprocessing.py`, `features.py`, `models.py`, `validation.py`, `submission.py` | Yok → Task 4–9 |
+| `reports/feature_distributions.png`, `categorical_target_rates.png`, `correlation_matrix.png`, `target_correlation_ranked.png` | Var (Task 2) |
+| `reports/medical_feature_metadata.csv`, `categorical_target_rates.csv`, `target_correlations.csv`, `feature_target_statistics.csv`, `feature_chi_square_statistics.csv`, `medical_feature_decisions.csv` | Var (Task 2) |
 | `reports/experiment_log.md`, `eda_summary.md` | Yok |
 
 ---
 
 ## Sonraki adım
 
-1. **Task 2:** `notebooks/01_eda_exploration.ipynb` içinde derin feature analizi (medikal özellikler, korelasyon, istatistikler) — `implemantation_plan.md` Task 2.
+1. **Task 3:** `notebooks/01_eda_exploration.ipynb` içinde target dağılımı ve stratification stratejisi — `implemantation_plan.md` Task 3.
 
 ---
 
