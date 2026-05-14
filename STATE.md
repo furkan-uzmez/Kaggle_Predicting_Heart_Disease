@@ -9,10 +9,10 @@
 
 | Metrik | Değer |
 |--------|--------|
-| **Şu anki görev** | Task 3 — Target Analysis & Class Balance |
-| **Tamamlanan görevler** | 3 / 11 (Task 0, Task 1, Task 2) |
-| **Kalan görevler** | 8 (Task 3–10) |
-| **Kabaca ilerleme** | ~27% |
+| **Şu anki görev** | Task 4 — Create Preprocessing Pipeline |
+| **Tamamlanan görevler** | 4 / 11 (Task 0, Task 1, Task 2, Task 3) |
+| **Kalan görevler** | 7 (Task 4–10) |
+| **Kabaca ilerleme** | ~36% |
 
 ---
 
@@ -23,7 +23,7 @@
 | Pre-phase | **Task 0** | MLflow & tracking utilities | Done |
 | Phase 1 — EDA | **Task 1** | Veri yükleme ve ilk değerlendirme | Done |
 | Phase 1 | **Task 2** | Derin feature analizi | Done |
-| Phase 1 | **Task 3** | Target / sınıf dengesi | Todo |
+| Phase 1 | **Task 3** | Target / sınıf dengesi | Done |
 | Phase 2 | **Task 4** | Preprocessing pipeline | Todo |
 | Phase 2 | **Task 5** | Feature engineering | Todo |
 | Phase 3 | **Task 6** | Baseline modeller | Todo |
@@ -44,13 +44,15 @@
 | `src/preprocessing.py`, `features.py`, `models.py`, `validation.py`, `submission.py` | Yok → Task 4–9 |
 | `reports/feature_distributions.png`, `categorical_target_rates.png`, `correlation_matrix.png`, `target_correlation_ranked.png` | Var (Task 2) |
 | `reports/medical_feature_metadata.csv`, `categorical_target_rates.csv`, `target_correlations.csv`, `feature_target_statistics.csv`, `feature_chi_square_statistics.csv`, `medical_feature_decisions.csv` | Var (Task 2) |
-| `reports/experiment_log.md`, `eda_summary.md` | Yok |
+| `reports/eda_summary.md` | Var (Task 3 target/class balance özeti) |
+| `reports/target_class_balance.csv`, `target_balance_summary.csv`, `stratified_fold_balance.csv`, `target_distribution.png` | Var (Task 3) |
+| `reports/experiment_log.md` | Yok |
 
 ---
 
 ## Sonraki adım
 
-1. **Task 3:** `notebooks/01_eda_exploration.ipynb` içinde target dağılımı ve stratification stratejisi — `implemantation_plan.md` Task 3.
+1. **Task 4:** `src/preprocessing.py` ve `notebooks/02_feature_engineering.ipynb` içinde train-only preprocessing pipeline — `implemantation_plan.md` Task 4.
 
 ---
 

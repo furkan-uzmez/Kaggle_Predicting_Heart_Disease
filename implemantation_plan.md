@@ -478,7 +478,7 @@ git commit -m "feat: initial EDA - data loading and feature analysis"
 **Files:**
 - Edit: `notebooks/01_eda_exploration.ipynb`
 
-- [ ] **Step 1: Analyze target distribution**
+- [x] **Step 1: Analyze target distribution**
 
 ```python
 # Convert target to numeric for modeling
@@ -508,7 +508,7 @@ plt.savefig('reports/target_distribution.png', dpi=150)
 plt.show()
 ```
 
-- [ ] **Step 2: Check stratification strategy for CV**
+- [x] **Step 2: Check stratification strategy for CV**
 
 ```python
 # Verify stratified split will work
@@ -522,7 +522,7 @@ for fold, (train_idx, val_idx) in enumerate(skf.split(train, train['target_encod
 print("\nAll folds have similar distributions ✓ - Use StratifiedKFold for validation")
 ```
 
-- [ ] **Step 3: Commit checkpoint**
+- [x] **Step 3: Commit checkpoint**
 
 ```bash
 git add notebooks/01_eda_exploration.ipynb

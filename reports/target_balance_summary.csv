@@ -1,0 +1,7 @@
+metric,value
+n_rows,630000.0
+positive_rate_presence,0.44833968253968254
+negative_rate_absence,0.5516603174603174
+majority_to_minority_ratio,1.2304516841680415
+class_weight_absence_reference,0.9063548422367111
+class_weight_presence_reference,1.1152258420840209
