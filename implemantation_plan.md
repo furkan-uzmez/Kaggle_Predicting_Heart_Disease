@@ -539,7 +539,7 @@ git commit -m "feat: target analysis and stratification strategy"
 - Create: `src/preprocessing.py`
 - Create: `notebooks/02_feature_engineering.ipynb`
 
-- [ ] **Step 1: Create preprocessing module with encoding strategies**
+- [x] **Step 1: Create preprocessing module with encoding strategies**
 
 ```python
 # src/preprocessing.py
@@ -600,7 +600,7 @@ class HealthDataPreprocessor:
         return self.fit(X).transform(X)
 ```
 
-- [ ] **Step 2: Test preprocessing on train/test data**
+- [x] **Step 2: Test preprocessing on train/test data**
 
 ```python
 # notebooks/02_feature_engineering.ipynb
@@ -639,7 +639,7 @@ test_X_processed.to_csv('data/processed/test_X_processed.csv', index=False)
 train_y.to_csv('data/processed/train_y.csv', index=False)
 ```
 
-- [ ] **Step 3: Commit checkpoint**
+- [x] **Step 3: Commit checkpoint**
 
 ```bash
 git add src/preprocessing.py notebooks/02_feature_engineering.ipynb data/processed/

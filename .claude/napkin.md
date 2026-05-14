@@ -20,6 +20,9 @@
 1. **[2026-05-12] Graphify güncelleme**
    Do instead: Proje kökünde `.venv/bin/graphify update .` sonra `.venv/bin/graphify export obsidian --dir graphify-out/obsidian`.
 
+2. **[2026-05-15] Notebook kernel cwd değişebilir**
+   Do instead: Notebooklarda `PROJECT_ROOT = Path("/home/furkan/Projects/Kaggle_Predicting_Heart_Disease")` ile absolute root kullan; `src` importları ve veri yollarını buna göre kur.
+
 ## Domain Behavior Guardrails
 
 1. **[2026-05-12] EDA istatistikleri train-only**
