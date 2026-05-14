@@ -9,10 +9,10 @@
 
 | Metrik | Değer |
 |--------|--------|
-| **Şu anki görev** | Task 5 — Feature Engineering & Interaction Terms |
-| **Tamamlanan görevler** | 5 / 11 (Task 0, Task 1, Task 2, Task 3, Task 4) |
-| **Kalan görevler** | 6 (Task 5–10) |
-| **Kabaca ilerleme** | ~45% |
+| **Şu anki görev** | Task 6 — Implement & Evaluate Baseline Models |
+| **Tamamlanan görevler** | 6 / 11 (Task 0, Task 1, Task 2, Task 3, Task 4, Task 5) |
+| **Kalan görevler** | 5 (Task 6–10) |
+| **Kabaca ilerleme** | ~55% |
 
 ---
 
@@ -25,7 +25,7 @@
 | Phase 1 | **Task 2** | Derin feature analizi | Done |
 | Phase 1 | **Task 3** | Target / sınıf dengesi | Done |
 | Phase 2 | **Task 4** | Preprocessing pipeline | Done |
-| Phase 2 | **Task 5** | Feature engineering | Todo |
+| Phase 2 | **Task 5** | Feature engineering | Done |
 | Phase 3 | **Task 6** | Baseline modeller | Todo |
 | Phase 4 | **Task 7** | Ensemble (XGB/LGB/CB) | Todo |
 | Phase 5 | **Task 8** | Stacking & meta-learner | Todo |
@@ -40,23 +40,26 @@
 |-------------------|--------|
 | `src/mlflow_utils.py`, `.mlflowignore` | Var (Task 0) |
 | `notebooks/01_eda_exploration.ipynb` | Var (Task 1) |
-| `notebooks/02_feature_engineering.ipynb` | Var (Task 4 preprocessing; Task 5 için genişletilecek) |
+| `notebooks/02_feature_engineering.ipynb` | Var (Task 4 preprocessing + Task 5 feature engineering; executed) |
 | `notebooks/03_baseline_models.ipynb` … `06_…` | Yok → Task 6–9 |
 | `src/preprocessing.py` | Var (Task 4) |
-| `src/features.py`, `models.py`, `validation.py`, `submission.py` | Yok → Task 5–9 |
-| `tests/test_preprocessing.py` | Var (Task 4 unit tests) |
+| `src/features.py` | Var (Task 5 feature engineering) |
+| `src/models.py`, `validation.py`, `submission.py` | Yok → Task 6–9 |
+| `tests/test_preprocessing.py`, `tests/test_features.py` | Var (Task 4–5 unit tests) |
 | `data/processed/train_X_processed.csv`, `test_X_processed.csv`, `train_y.csv` | Var (Task 4; notebook execution output) |
+| `data/processed/train_X_engineered.csv`, `test_X_engineered.csv` | Var (Task 5; 28 engineered features) |
 | `reports/feature_distributions.png`, `categorical_target_rates.png`, `correlation_matrix.png`, `target_correlation_ranked.png` | Var (Task 2) |
 | `reports/medical_feature_metadata.csv`, `categorical_target_rates.csv`, `target_correlations.csv`, `feature_target_statistics.csv`, `feature_chi_square_statistics.csv`, `medical_feature_decisions.csv` | Var (Task 2) |
 | `reports/eda_summary.md` | Var (Task 3 target/class balance özeti) |
 | `reports/target_class_balance.csv`, `target_balance_summary.csv`, `stratified_fold_balance.csv`, `target_distribution.png` | Var (Task 3) |
-| `reports/experiment_log.md` | Var (Task 4 preprocessing kaydı) |
+| `reports/engineered_feature_rationale.csv`, `engineered_feature_distributions.png`, `feature_importance.csv`, `feature_importance.png` | Var (Task 5) |
+| `reports/experiment_log.md` | Var (Task 4 preprocessing + Task 5 feature engineering kaydı) |
 
 ---
 
 ## Sonraki adım
 
-1. **Task 5:** `src/features.py` ve `notebooks/02_feature_engineering.ipynb` içinde medikal oranlar + interaction terms — `implemantation_plan.md` Task 5.
+1. **Task 6:** `src/models.py`, `src/validation.py` ve `notebooks/03_baseline_models.ipynb` içinde Logistic Regression, Decision Tree ve Random Forest baseline modelleri — `implemantation_plan.md` Task 6.
 
 ---
 

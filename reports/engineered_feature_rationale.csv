@@ -1,0 +1,7 @@
+feature,rationale
+chol_bp_ratio,Cholesterol relative to blood pressure as a cardiovascular stress signal.
+hr_age_ratio,Maximum heart rate relative to age as an age-aware fitness signal.
+st_hr_ratio,ST depression normalized by maximum heart rate as an exercise-response signal.
+bp_age_normalized,Blood pressure relative to age as an age-adjusted pressure signal.
+cardio_risk_index,"Composite cholesterol, blood pressure, and exercise-angina signal normalized by heart-rate capacity."
+<feature_a>_x_<feature_b>,Pairwise interaction between clinically related numeric features.

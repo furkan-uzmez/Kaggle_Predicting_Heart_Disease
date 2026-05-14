@@ -654,7 +654,7 @@ git commit -m "feat: preprocessing pipeline with encoding and scaling"
 - Create: `src/features.py`
 - Edit: `notebooks/02_feature_engineering.ipynb`
 
-- [ ] **Step 1: Create feature engineering module**
+- [x] **Step 1: Create feature engineering module**
 
 ```python
 # src/features.py
@@ -715,7 +715,7 @@ class FeatureEngineer:
         return X
 ```
 
-- [ ] **Step 2: Apply feature engineering and evaluate feature importance**
+- [x] **Step 2: Apply feature engineering and evaluate feature importance**
 
 ```python
 # notebooks/02_feature_engineering.ipynb (continued)
@@ -758,7 +758,7 @@ train_X_engineered.to_csv('data/processed/train_X_engineered.csv', index=False)
 test_X_engineered.to_csv('data/processed/test_X_engineered.csv', index=False)
 ```
 
-- [ ] **Step 3: Commit checkpoint**
+- [x] **Step 3: Commit checkpoint**
 
 ```bash
 git add src/features.py notebooks/02_feature_engineering.ipynb data/processed/
