@@ -1,0 +1,2 @@
+candidate,row_count,column_order,ids_match_test,probabilities_min,probabilities_max,probabilities_mean,output_path
+task7_full_data_ensemble,270000,"id,Heart Disease",True,0.0003782919289626,0.9998173305649388,0.4498048528597664,/home/furkan/Projects/Kaggle_Predicting_Heart_Disease/data/submissions/submission_task7_full_data_ensemble_20260515_121408.csv

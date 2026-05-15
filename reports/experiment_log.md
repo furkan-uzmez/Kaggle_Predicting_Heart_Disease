@@ -223,3 +223,14 @@
 - `reports/task7_ensemble_submission_probabilities.csv`
 
 **Telemetry**: CPU, RAM, disk, process memory, and training duration logged to MLflow experiment `task_7_advanced_ensemble_models`.
+
+
+### Submission 007: Task 7 Full-Data Ensemble Submission
+
+**Timestamp**: 2026-05-15T12:14:08+03:00
+**Source predictions**: `reports/task7_ensemble_submission_probabilities.csv`
+**Output**: `data/submissions/submission_task7_full_data_ensemble_20260515_121408.csv`
+**Validation summary**: `reports/task7_full_data_submission_validation.csv`
+**Method**: Task 7 full-data `ensemble_SoftVoting_XGB_LGB_CB` probabilities, rewritten with exact `test.csv` IDs.
+**CV reference**: ROC-AUC 0.95521 ± 0.00042 from `reports/ensemble_experiment_summary.csv`.
+**Validation**: 270000 rows, `id,Heart Disease` columns, test ID order match, no NaN/inf, probabilities in [0, 1].

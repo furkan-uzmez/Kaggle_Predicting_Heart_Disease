@@ -64,8 +64,10 @@
 | `reports/baseline_results.csv`, `baseline_fold_metrics.csv`, `roc_*.png`, `confusion_matrix_*.csv` | Var (Task 6) |
 | `reports/baseline_advanced_cv_summary.csv`, `ensemble_tuning_results.json`, `tuned_advanced_cv_summary.csv`, `ensemble_advanced_cv_summary.csv`, `ensemble_experiment_summary.csv`, `task7_ensemble_submission_probabilities.csv` | Var (Task 7 full-data 5-fold execution artifacts; best `ensemble_SoftVoting_XGB_LGB_CB` ROC-AUC 0.95521 ± 0.00042) |
 | `reports/stacking_base_oof_auc.csv`, `stacking_base_correlation.csv`, `stacking_meta_learner_summary.csv`, `stacking_comparison.png`, `task8_stacking_test_probabilities.csv` | Var (Task 8 smoke execution artifacts) |
-| `data/submissions/submission_advanced_ensemble_smoke_20260515_102828.csv`, `submission_stacking_smoke_20260515_102828.csv`, `submission_blend_advanced_stacking_smoke_20260515_102828.csv` | Var (Task 9 validated Kaggle-format candidates) |
-| `reports/submission_validation_summary.csv`, `reports/submission_generation_metadata_20260515_102828.json` | Var (Task 9 validation/metadata artifacts) |
+| `data/submissions/submission_advanced_ensemble_smoke_20260515_102828.csv`, `submission_stacking_smoke_20260515_102828.csv`, `submission_blend_advanced_stacking_smoke_20260515_102828.csv` | Var (Task 9 validated smoke Kaggle-format candidates) |
+| `data/submissions/submission_task7_full_data_ensemble_20260515_121408.csv` | Var (Task 7 full-data ensemble olasılıklarından üretilmiş Kaggle-format submission; test ID sırası doğrulandı) |
+| `reports/submission_validation_summary.csv`, `reports/submission_generation_metadata_20260515_102828.json` | Var (Task 9 smoke validation/metadata artifacts) |
+| `reports/task7_full_data_submission_validation.csv`, `reports/task7_full_data_submission_validation_20260515_121408.csv`, `reports/task7_full_data_submission_metadata_20260515_121408.json` | Var (Task 7 full-data ensemble submission validation/metadata artifacts) |
 | `reports/experiment_log.md` | Var (Task 4 preprocessing + Task 5 feature engineering + Task 6 baseline + Task 7 smoke + Task 8 smoke + Task 9 submission kaydı) |
 
 ---
@@ -84,7 +86,7 @@ Smoke execution (`STACKING_FAST_MODE=1`, 2,000 stratified rows, 3-fold CV) sonuc
 
 ## Task 9 notu
 
-Submission generation tamamlandı. `notebooks/06_submission_generation.ipynb` başarıyla execute edildi ve `src/submission.py` üzerinden üç Kaggle-format aday üretildi: advanced ensemble smoke, stacking smoke ve 50/50 blend. Güncel validasyon özeti `reports/submission_validation_summary.csv` dosyasında. Tüm adaylarda 270000 satır, `id,Heart Disease` kolon sırası, test ID sırası ve `[0, 1]` probability aralığı doğrulandı. Unit test komutu `.venv/bin/python -m pytest tests/test_submission.py` sonucu 5 passed. Adaylar Task 7/8 smoke artefaktlarından üretildiği için final Kaggle yüklemesi öncesinde full-data Task 7/8 rerun hâlâ önerilir.
+Submission generation tamamlandı. `notebooks/06_submission_generation.ipynb` başarıyla execute edildi ve `src/submission.py` üzerinden üç Kaggle-format smoke aday üretildi: advanced ensemble smoke, stacking smoke ve 50/50 blend. Ek olarak mevcut Task 7 full-data ensemble olasılık artefaktından (`reports/task7_ensemble_submission_probabilities.csv`) `data/submissions/submission_task7_full_data_ensemble_20260515_121408.csv` üretildi. Güncel Task 7 full-data validasyon özeti `reports/task7_full_data_submission_validation.csv` dosyasında. Bu full-data Task 7 adayında 270000 satır, `id,Heart Disease` kolon sırası, test ID sırası ve `[0, 1]` probability aralığı doğrulandı. Unit test komutu `.venv/bin/python -m pytest tests/test_submission.py` sonucu 5 passed. Task 8 çıktıları hâlâ smoke olduğu için final blend/stacking upload öncesinde full-data Task 8 run önerilir; yalnız Task 7 ensemble submission artık full-data artefaktından üretilmiştir.
 
 ---
 

@@ -1,0 +1,13 @@
+{
+  "candidate": "task7_full_data_ensemble",
+  "source_predictions": "reports/task7_ensemble_submission_probabilities.csv",
+  "output_path": "data/submissions/submission_task7_full_data_ensemble_20260515_121408.csv",
+  "validation_summary": "reports/task7_full_data_submission_validation_20260515_121408.csv",
+  "latest_validation_summary": "reports/task7_full_data_submission_validation.csv",
+  "row_count": 270000,
+  "ids_match_test": true,
+  "probabilities_min": 0.0003782919289626,
+  "probabilities_max": 0.9998173305649388,
+  "probabilities_mean": 0.4498048528597664,
+  "generated_at": "20260515_121408"
+}
