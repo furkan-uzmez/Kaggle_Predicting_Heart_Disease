@@ -9,10 +9,10 @@
 
 | Metrik | Değer |
 |--------|--------|
-| **Şu anki görev** | Task 9 — Submission generation |
-| **Tamamlanan görevler** | 9 / 11 (Task 0, Task 1, Task 2, Task 3, Task 4, Task 5, Task 6, Task 7, Task 8) |
-| **Kalan görevler** | 2 (Task 9–10) |
-| **Kabaca ilerleme** | ~82% |
+| **Şu anki görev** | Task 10 — İteratif iyileştirme |
+| **Tamamlanan görevler** | 10 / 11 (Task 0, Task 1, Task 2, Task 3, Task 4, Task 5, Task 6, Task 7, Task 8, Task 9) |
+| **Kalan görevler** | 1 (Task 10) |
+| **Kabaca ilerleme** | ~91% |
 | **Current Best** | RandomForestClassifier baseline — CV ROC-AUC 0.9523 ± 0.0004 |
 
 ---
@@ -30,7 +30,7 @@
 | Phase 3 | **Task 6** | Baseline modeller | Done |
 | Phase 4 | **Task 7** | Ensemble (XGB/LGB/CB) | Done |
 | Phase 5 | **Task 8** | Stacking & meta-learner | Done (smoke validation; full run recommended before submission) |
-| Phase 6 | **Task 9** | Submission üretimi | Todo |
+| Phase 6 | **Task 9** | Submission üretimi | Done (validated smoke submissions; full-data rerun recommended before leaderboard upload) |
 | Phase 6 | **Task 10** | İteratif iyileştirme | Todo |
 
 ---
@@ -45,14 +45,15 @@
 | `notebooks/03_baseline_models.ipynb` | Var (Task 6 baseline models; executed) |
 | `notebooks/04_ensemble_experiments.ipynb` | Var (Task 7 advanced ensemble; smoke-executed with `ENSEMBLE_FAST_MODE=1`) |
 | `notebooks/05_stacking_meta_learner.ipynb` | Var (Task 8 stacking/meta-learner; smoke-executed with `STACKING_FAST_MODE=1`) |
-| `notebooks/06_submission_generation.ipynb` | Yok → Task 9 |
+| `notebooks/06_submission_generation.ipynb` | Var (Task 9 submission generation; executed) |
 | `src/preprocessing.py` | Var (Task 4) |
 | `src/features.py` | Var (Task 5 feature engineering) |
 | `src/models.py`, `src/validation.py` | Var (Task 6; Task 7 advanced registry XGBoost/LightGBM/CatBoost) |
 | `src/stacking.py` | Var (Task 8 leakage-safe OOF stacking utilities) |
-| `src/submission.py` | Yok → Task 9 |
+| `src/submission.py` | Var (Task 9 submission generation/validation utilities) |
 | `tests/test_preprocessing.py`, `tests/test_features.py`, `tests/test_models_validation.py` | Var (Task 4–6 unit/integration tests) |
 | `tests/test_stacking.py` | Var (Task 8 stacking unit/integration tests) |
+| `tests/test_submission.py` | Var (Task 9 submission unit tests; 5 passed) |
 | `data/processed/train_X_processed.csv`, `test_X_processed.csv`, `train_y.csv` | Var (Task 4; notebook execution output) |
 | `data/processed/train_X_engineered.csv`, `test_X_engineered.csv` | Var (Task 5; 28 engineered features) |
 | `reports/feature_distributions.png`, `categorical_target_rates.png`, `correlation_matrix.png`, `target_correlation_ranked.png` | Var (Task 2) |
@@ -63,7 +64,9 @@
 | `reports/baseline_results.csv`, `baseline_fold_metrics.csv`, `roc_*.png`, `confusion_matrix_*.csv` | Var (Task 6) |
 | `reports/baseline_advanced_cv_summary.csv`, `ensemble_tuning_results.json`, `tuned_advanced_cv_summary.csv`, `ensemble_advanced_cv_summary.csv`, `ensemble_experiment_summary.csv`, `task7_ensemble_submission_probabilities.csv` | Var (Task 7 smoke execution artifacts) |
 | `reports/stacking_base_oof_auc.csv`, `stacking_base_correlation.csv`, `stacking_meta_learner_summary.csv`, `stacking_comparison.png`, `task8_stacking_test_probabilities.csv` | Var (Task 8 smoke execution artifacts) |
-| `reports/experiment_log.md` | Var (Task 4 preprocessing + Task 5 feature engineering + Task 6 baseline + Task 7 smoke + Task 8 smoke kaydı) |
+| `data/submissions/submission_advanced_ensemble_smoke_20260515_102828.csv`, `submission_stacking_smoke_20260515_102828.csv`, `submission_blend_advanced_stacking_smoke_20260515_102828.csv` | Var (Task 9 validated Kaggle-format candidates) |
+| `reports/submission_validation_summary.csv`, `reports/submission_generation_metadata_20260515_102828.json` | Var (Task 9 validation/metadata artifacts) |
+| `reports/experiment_log.md` | Var (Task 4 preprocessing + Task 5 feature engineering + Task 6 baseline + Task 7 smoke + Task 8 smoke + Task 9 submission kaydı) |
 
 ---
 
@@ -73,9 +76,15 @@ Smoke execution (`STACKING_FAST_MODE=1`, 2,000 stratified rows, 3-fold CV) sonuc
 
 ---
 
+## Task 9 notu
+
+Submission generation tamamlandı. `notebooks/06_submission_generation.ipynb` başarıyla execute edildi ve `src/submission.py` üzerinden üç Kaggle-format aday üretildi: advanced ensemble smoke, stacking smoke ve 50/50 blend. Güncel validasyon özeti `reports/submission_validation_summary.csv` dosyasında. Tüm adaylarda 270000 satır, `id,Heart Disease` kolon sırası, test ID sırası ve `[0, 1]` probability aralığı doğrulandı. Unit test komutu `.venv/bin/python -m pytest tests/test_submission.py` sonucu 5 passed. Adaylar Task 7/8 smoke artefaktlarından üretildiği için final Kaggle yüklemesi öncesinde full-data Task 7/8 rerun hâlâ önerilir.
+
+---
+
 ## Sonraki adım
 
-1. **Task 9:** `src/submission.py` ve `notebooks/06_submission_generation.ipynb` ile submission üretimi.
+1. **Task 10:** Leaderboard/validation geri bildirimine göre iteratif iyileştirme; final upload öncesinde smoke artefaktları yerine full-data Task 7/8 çıktılarıyla submission yenileme.
 
 ---
 

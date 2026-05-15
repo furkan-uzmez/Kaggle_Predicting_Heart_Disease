@@ -168,3 +168,36 @@
 - `reports/task8_stacking_test_probabilities.csv`
 
 **Telemetry**: CPU, RAM, disk, process memory, and duration metrics logged to MLflow experiment `task_8_stacking_meta_learner`.
+
+
+
+### Experiment 009: Submission Generation (Task 9)
+
+**Timestamp**: 2026-05-15T10:24:17+03:00
+**Notebook**: `notebooks/06_submission_generation.ipynb`
+**Source artifacts**: `reports/task7_ensemble_submission_probabilities.csv`, `reports/task8_stacking_test_probabilities.csv`
+**Candidates generated**: advanced ensemble smoke, stacking smoke, 50/50 blend of advanced + stacking smoke
+
+**Validation**:
+- Row count: 270000 for each candidate
+- Column order: `id`, `Heart Disease`
+- ID order: matches `playground-series-s6e2/test.csv` exactly for each candidate
+- Probability range: all candidates within `[0, 1]`
+- Missing values: none detected by `SubmissionGenerator.validate_submission`
+
+**Artifacts**:
+- `src/submission.py`
+- `tests/test_submission.py`
+- `notebooks/06_submission_generation.ipynb`
+- `data/submissions/submission_advanced_ensemble_smoke_20260515_102828.csv`
+- `data/submissions/submission_stacking_smoke_20260515_102828.csv`
+- `data/submissions/submission_blend_advanced_stacking_smoke_20260515_102828.csv`
+- `reports/submission_validation_summary.csv`
+- `reports/submission_validation_summary_20260515_102828.csv`
+- `reports/submission_generation_metadata_20260515_102828.json`
+
+**Verification**:
+- `.venv/bin/python -m pytest tests/test_submission.py`: 5 passed
+- `.venv/bin/jupyter nbconvert --to notebook --execute notebooks/06_submission_generation.ipynb --inplace`: passed
+
+**Caveat**: Task 9 candidates are produced from Task 7/8 smoke artifacts. Full-data Task 7/8 rerun is still recommended before final leaderboard upload.
