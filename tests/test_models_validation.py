@@ -40,6 +40,28 @@ def test_baseline_registry_contains_seeded_expected_models():
     assert models["RandomForest"].get_params()["n_jobs"] == -1
 
 
+def test_advanced_registry_contains_seeded_expected_models():
+    pytest.importorskip("xgboost")
+    pytest.importorskip("lightgbm")
+    pytest.importorskip("catboost")
+
+    models = ModelRegistry.get_advanced_models()
+
+    assert list(models) == ["XGBoost", "LightGBM", "CatBoost"]
+    xgboost_params = models["XGBoost"].get_params()  # type: ignore[attr-defined]
+    lightgbm_params = models["LightGBM"].get_params()  # type: ignore[attr-defined]
+    catboost_params = models["CatBoost"].get_params()  # type: ignore[attr-defined]
+
+    assert xgboost_params["random_state"] == 42
+    assert xgboost_params["n_jobs"] == -1
+    assert xgboost_params["eval_metric"] == "auc"
+    assert lightgbm_params["random_state"] == 42
+    assert lightgbm_params["n_jobs"] == -1
+    assert catboost_params["random_seed"] == 42
+    assert catboost_params["eval_metric"] == "AUC"
+    assert catboost_params["allow_writing_files"] is False
+
+
 def test_get_stratified_cv_preserves_class_balance():
     _, y = _classification_frame()
     cv = get_stratified_cv(n_splits=5, random_state=42)

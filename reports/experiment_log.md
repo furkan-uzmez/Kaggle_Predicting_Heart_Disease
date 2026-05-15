@@ -123,3 +123,24 @@
 - All three baselines generalize with very small train/validation gaps; no overfitting gate failure was observed.
 - Logistic Regression is very close to the tree baselines, indicating the processed feature space already contains strong linear signal.
 
+### Experiment 007: Advanced Ensemble Models (Task 7)
+
+**Timestamp**: 2026-05-15T09:32:49+03:00
+**Notebook**: `notebooks/04_ensemble_experiments.ipynb`
+**Models**: XGBoost, LightGBM, CatBoost, soft-voting ensemble
+**Validation**: Stratified 3-fold CV, ROC-AUC primary metric, seed 42
+**Fast Mode**: True
+**Smoke Sample Rows**: 2000
+
+**Best CV Result**: `baseline_CatBoost` — ROC-AUC `0.94626 ± 0.01143`
+
+**Artifacts**:
+- `reports/baseline_advanced_cv_summary.csv`
+- `reports/ensemble_tuning_results.json`
+- `reports/tuned_advanced_cv_summary.csv`
+- `reports/ensemble_advanced_cv_summary.csv`
+- `reports/ensemble_experiment_summary.csv`
+- `reports/task7_ensemble_submission_probabilities.csv`
+
+**Telemetry**: CPU, RAM, disk, process memory, and training duration logged to MLflow experiment `task_7_advanced_ensemble_models`.
+

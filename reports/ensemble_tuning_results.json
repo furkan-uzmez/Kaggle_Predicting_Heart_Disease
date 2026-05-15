@@ -1,0 +1,46 @@
+[
+  {
+    "model_name": "XGBoost",
+    "best_cv_roc_auc": 0.9419934909200554,
+    "best_params": {
+      "subsample": 0.85,
+      "n_estimators": 200,
+      "min_child_weight": 5,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "colsample_bytree": 1.0
+    },
+    "time_seconds": 107.91399335861206,
+    "n_iter": 2,
+    "cv_splits": 3
+  },
+  {
+    "model_name": "LightGBM",
+    "best_cv_roc_auc": 0.9336295298852537,
+    "best_params": {
+      "subsample": 1.0,
+      "num_leaves": 31,
+      "n_estimators": 500,
+      "max_depth": -1,
+      "learning_rate": 0.08,
+      "colsample_bytree": 0.85
+    },
+    "time_seconds": 11.380333662033081,
+    "n_iter": 2,
+    "cv_splits": 3
+  },
+  {
+    "model_name": "CatBoost",
+    "best_cv_roc_auc": 0.9461038466623267,
+    "best_params": {
+      "subsample": 0.75,
+      "learning_rate": 0.03,
+      "l2_leaf_reg": 1,
+      "iterations": 200,
+      "depth": 7
+    },
+    "time_seconds": 1.6813597679138184,
+    "n_iter": 2,
+    "cv_splits": 3
+  }
+]

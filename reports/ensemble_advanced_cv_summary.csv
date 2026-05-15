@@ -1,0 +1,2 @@
+model_name,train_auc_mean,train_auc_std,val_auc_mean,val_auc_std,auc_ci95_low,auc_ci95_high,overfit_gap,feature_count,cv_folds,time_seconds
+ensemble_SoftVoting_XGB_LGB_CB,0.9999598271885944,2.292071123754189e-05,0.943269042565373,0.01257980209318248,0.9290336564006648,0.9575044287300812,0.05669078462322141,28,3,24.361422061920166
