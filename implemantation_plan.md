@@ -776,7 +776,7 @@ git commit -m "feat: domain-specific feature engineering (ratios, interactions)"
 - Create: `src/validation.py`
 - Create: `notebooks/03_baseline_models.ipynb`
 
-- [ ] **Step 1: Create validation utilities module**
+- [x] **Step 1: Create validation utilities module**
 
 ```python
 # src/validation.py
@@ -840,7 +840,7 @@ def plot_roc_curve(y_true, y_pred_proba, title="ROC Curve"):
     return auc
 ```
 
-- [ ] **Step 2: Create models module with baseline implementations**
+- [x] **Step 2: Create models module with baseline implementations**
 
 ```python
 # src/models.py
@@ -912,7 +912,7 @@ class ModelRegistry:
         }
 ```
 
-- [ ] **Step 3: Evaluate baselines in notebook**
+- [x] **Step 3: Evaluate baselines in notebook**
 
 ```python
 # notebooks/03_baseline_models.ipynb

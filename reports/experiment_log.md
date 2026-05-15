@@ -3,7 +3,7 @@
 **Project**: Playground Series S6E2
 **Metric**: ROC-AUC (primary for modeling phases)
 **Start Date**: May 12, 2026
-**Current Best**: Not established yet
+**Current Best**: RandomForestClassifier baseline — CV ROC-AUC 0.9523 ± 0.0004
 
 ---
 
@@ -78,4 +78,48 @@
 - Top RandomForest features included original clinical variables (`Thallium`, `Chest pain type`, `Number of vessels fluro`) plus engineered features (`st_hr_ratio`, `Max HR_x_ST depression`, `hr_age_ratio`).
 - No tuned baseline model was trained in Task 5, so ROC-AUC remains not established yet.
 
----
+------
+
+## Experiment 004: Baseline Models
+
+**Date**: May 15, 2026
+**Phase**: Phase 3 - Baseline Models
+**Task**: #6
+
+### Configuration
+- **Input files**: `data/processed/train_X_processed.csv`, `data/processed/train_y.csv`
+- **Training rows / features**: 630000 rows × 13 processed features
+- **Models**: Logistic Regression, Decision Tree, Random Forest
+- **CV Strategy**: `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)`
+- **Primary metric**: ROC-AUC; train and validation AUC tracked for overfitting detection
+- **Experiment tracking**: MLflow experiment `baseline-models` under `./mlruns`
+
+### Results
+
+| Model | Train AUC | Val AUC | 95% CI | Overfit Gap | Time (s) | Status |
+|-------|-----------|---------|--------|-------------|----------|--------|
+| RandomForestClassifier | 0.9541 ± 0.0001 | 0.9523 ± 0.0004 | [0.9519, 0.9526] | 0.0018 | 63.3 | ✓ Best baseline |
+| LogisticRegression | 0.9505 ± 0.0001 | 0.9505 ± 0.0003 | [0.9502, 0.9508] | 0.0000 | 3.1 | ✓ Strong linear baseline |
+| DecisionTreeClassifier | 0.9479 ± 0.0001 | 0.9468 ± 0.0004 | [0.9465, 0.9472] | 0.0010 | 5.7 | ✓ Nonlinear baseline |
+
+### Validation Gates
+- Baseline models achieve AUC ≥ 0.65: passed (lowest CV ROC-AUC 0.9468)
+- Consistent CV strategy: passed (all models 5-fold stratified CV, random_state=42)
+- Train/validation gap < 0.10: passed (max gap 0.0018)
+- Metrics recorded in experiment log and `reports/baseline_results.csv`: passed
+
+### Outputs
+- `src/models.py` - baseline and advanced model registry
+- `src/validation.py` - stratified CV, OOF probability validation, ROC/confusion-matrix helpers
+- `tests/test_models_validation.py` - unit/integration tests for registry and CV utilities
+- `notebooks/03_baseline_models.ipynb` - executed baseline training notebook
+- `reports/baseline_results.csv` - model-level CV metrics
+- `reports/baseline_fold_metrics.csv` - fold-level metrics
+- `reports/roc_LogisticRegression.png`, `reports/roc_DecisionTree.png`, `reports/roc_RandomForest.png` - OOF ROC curves
+- `reports/confusion_matrix_LogisticRegression.csv`, `reports/confusion_matrix_DecisionTree.csv`, `reports/confusion_matrix_RandomForest.csv` - OOF confusion matrices at threshold 0.5
+
+### Observations
+- Random Forest is the current best baseline by validation ROC-AUC (0.9523 ± 0.0004).
+- All three baselines generalize with very small train/validation gaps; no overfitting gate failure was observed.
+- Logistic Regression is very close to the tree baselines, indicating the processed feature space already contains strong linear signal.
+

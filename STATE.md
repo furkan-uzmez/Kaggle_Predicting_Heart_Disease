@@ -9,10 +9,11 @@
 
 | Metrik | Değer |
 |--------|--------|
-| **Şu anki görev** | Task 6 — Implement & Evaluate Baseline Models |
-| **Tamamlanan görevler** | 6 / 11 (Task 0, Task 1, Task 2, Task 3, Task 4, Task 5) |
-| **Kalan görevler** | 5 (Task 6–10) |
-| **Kabaca ilerleme** | ~55% |
+| **Şu anki görev** | Task 7 — Implement Advanced Ensemble Models |
+| **Tamamlanan görevler** | 7 / 11 (Task 0, Task 1, Task 2, Task 3, Task 4, Task 5, Task 6) |
+| **Kalan görevler** | 4 (Task 7–10) |
+| **Kabaca ilerleme** | ~64% |
+| **Current Best** | RandomForestClassifier baseline — CV ROC-AUC 0.9523 ± 0.0004 |
 
 ---
 
@@ -26,7 +27,7 @@
 | Phase 1 | **Task 3** | Target / sınıf dengesi | Done |
 | Phase 2 | **Task 4** | Preprocessing pipeline | Done |
 | Phase 2 | **Task 5** | Feature engineering | Done |
-| Phase 3 | **Task 6** | Baseline modeller | Todo |
+| Phase 3 | **Task 6** | Baseline modeller | Done |
 | Phase 4 | **Task 7** | Ensemble (XGB/LGB/CB) | Todo |
 | Phase 5 | **Task 8** | Stacking & meta-learner | Todo |
 | Phase 6 | **Task 9** | Submission üretimi | Todo |
@@ -41,11 +42,13 @@
 | `src/mlflow_utils.py`, `.mlflowignore` | Var (Task 0) |
 | `notebooks/01_eda_exploration.ipynb` | Var (Task 1) |
 | `notebooks/02_feature_engineering.ipynb` | Var (Task 4 preprocessing + Task 5 feature engineering; executed) |
-| `notebooks/03_baseline_models.ipynb` … `06_…` | Yok → Task 6–9 |
+| `notebooks/03_baseline_models.ipynb` | Var (Task 6 baseline models; executed) |
+| `notebooks/04_ensemble_experiments.ipynb` … `06_…` | Yok → Task 7–9 |
 | `src/preprocessing.py` | Var (Task 4) |
 | `src/features.py` | Var (Task 5 feature engineering) |
-| `src/models.py`, `validation.py`, `submission.py` | Yok → Task 6–9 |
-| `tests/test_preprocessing.py`, `tests/test_features.py` | Var (Task 4–5 unit tests) |
+| `src/models.py`, `src/validation.py` | Var (Task 6) |
+| `src/submission.py` | Yok → Task 9 |
+| `tests/test_preprocessing.py`, `tests/test_features.py`, `tests/test_models_validation.py` | Var (Task 4–6 unit/integration tests) |
 | `data/processed/train_X_processed.csv`, `test_X_processed.csv`, `train_y.csv` | Var (Task 4; notebook execution output) |
 | `data/processed/train_X_engineered.csv`, `test_X_engineered.csv` | Var (Task 5; 28 engineered features) |
 | `reports/feature_distributions.png`, `categorical_target_rates.png`, `correlation_matrix.png`, `target_correlation_ranked.png` | Var (Task 2) |
@@ -53,13 +56,14 @@
 | `reports/eda_summary.md` | Var (Task 3 target/class balance özeti) |
 | `reports/target_class_balance.csv`, `target_balance_summary.csv`, `stratified_fold_balance.csv`, `target_distribution.png` | Var (Task 3) |
 | `reports/engineered_feature_rationale.csv`, `engineered_feature_distributions.png`, `feature_importance.csv`, `feature_importance.png` | Var (Task 5) |
-| `reports/experiment_log.md` | Var (Task 4 preprocessing + Task 5 feature engineering kaydı) |
+| `reports/baseline_results.csv`, `baseline_fold_metrics.csv`, `roc_*.png`, `confusion_matrix_*.csv` | Var (Task 6) |
+| `reports/experiment_log.md` | Var (Task 4 preprocessing + Task 5 feature engineering + Task 6 baseline kaydı) |
 
 ---
 
 ## Sonraki adım
 
-1. **Task 6:** `src/models.py`, `src/validation.py` ve `notebooks/03_baseline_models.ipynb` içinde Logistic Regression, Decision Tree ve Random Forest baseline modelleri — `implemantation_plan.md` Task 6.
+1. **Task 7:** `notebooks/04_ensemble_experiments.ipynb` içinde XGBoost, LightGBM ve CatBoost advanced ensemble modelleri — `implemantation_plan.md` Task 7.
 
 ---
 
