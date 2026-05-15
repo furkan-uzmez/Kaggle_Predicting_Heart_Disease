@@ -201,3 +201,25 @@
 - `.venv/bin/jupyter nbconvert --to notebook --execute notebooks/06_submission_generation.ipynb --inplace`: passed
 
 **Caveat**: Task 9 candidates are produced from Task 7/8 smoke artifacts. Full-data Task 7/8 rerun is still recommended before final leaderboard upload.
+
+
+### Experiment 007: Advanced Ensemble Models (Task 7)
+
+**Timestamp**: 2026-05-15T11:38:53+03:00
+**Notebook**: `notebooks/04_ensemble_experiments.ipynb`
+**Models**: XGBoost, LightGBM, CatBoost, soft-voting ensemble
+**Validation**: Stratified 5-fold CV, ROC-AUC primary metric, seed 42
+**Fast Mode**: False
+**Smoke Sample Rows**: N/A
+
+**Best CV Result**: `ensemble_SoftVoting_XGB_LGB_CB` — ROC-AUC `0.95521 ± 0.00042`
+
+**Artifacts**:
+- `reports/baseline_advanced_cv_summary.csv`
+- `reports/ensemble_tuning_results.json`
+- `reports/tuned_advanced_cv_summary.csv`
+- `reports/ensemble_advanced_cv_summary.csv`
+- `reports/ensemble_experiment_summary.csv`
+- `reports/task7_ensemble_submission_probabilities.csv`
+
+**Telemetry**: CPU, RAM, disk, process memory, and training duration logged to MLflow experiment `task_7_advanced_ensemble_models`.

@@ -1,46 +1,46 @@
 [
   {
     "model_name": "XGBoost",
-    "best_cv_roc_auc": 0.9419934909200554,
-    "best_params": {
-      "subsample": 0.85,
-      "n_estimators": 200,
-      "min_child_weight": 5,
-      "max_depth": 4,
-      "learning_rate": 0.05,
-      "colsample_bytree": 1.0
-    },
-    "time_seconds": 107.91399335861206,
-    "n_iter": 2,
-    "cv_splits": 3
-  },
-  {
-    "model_name": "LightGBM",
-    "best_cv_roc_auc": 0.9336295298852537,
+    "best_cv_roc_auc": 0.9549266439638895,
     "best_params": {
       "subsample": 1.0,
-      "num_leaves": 31,
-      "n_estimators": 500,
-      "max_depth": -1,
+      "n_estimators": 350,
+      "min_child_weight": 5,
+      "max_depth": 6,
       "learning_rate": 0.08,
       "colsample_bytree": 0.85
     },
-    "time_seconds": 11.380333662033081,
-    "n_iter": 2,
-    "cv_splits": 3
+    "time_seconds": 1633.0995752811432,
+    "n_iter": 8,
+    "cv_splits": 5
+  },
+  {
+    "model_name": "LightGBM",
+    "best_cv_roc_auc": 0.9550209563365835,
+    "best_params": {
+      "subsample": 0.85,
+      "num_leaves": 15,
+      "n_estimators": 500,
+      "max_depth": 6,
+      "learning_rate": 0.05,
+      "colsample_bytree": 1.0
+    },
+    "time_seconds": 218.01898097991943,
+    "n_iter": 8,
+    "cv_splits": 5
   },
   {
     "model_name": "CatBoost",
-    "best_cv_roc_auc": 0.9461038466623267,
+    "best_cv_roc_auc": 0.9551771231458582,
     "best_params": {
-      "subsample": 0.75,
-      "learning_rate": 0.03,
-      "l2_leaf_reg": 1,
-      "iterations": 200,
-      "depth": 7
+      "subsample": 0.85,
+      "learning_rate": 0.08,
+      "l2_leaf_reg": 3,
+      "iterations": 500,
+      "depth": 4
     },
-    "time_seconds": 1.6813597679138184,
-    "n_iter": 2,
-    "cv_splits": 3
+    "time_seconds": 253.08114337921143,
+    "n_iter": 8,
+    "cv_splits": 5
   }
 ]

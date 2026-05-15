@@ -13,7 +13,7 @@
 | **Tamamlanan görevler** | 10 / 11 (Task 0, Task 1, Task 2, Task 3, Task 4, Task 5, Task 6, Task 7, Task 8, Task 9) |
 | **Kalan görevler** | 1 (Task 10) |
 | **Kabaca ilerleme** | ~91% |
-| **Current Best** | RandomForestClassifier baseline — CV ROC-AUC 0.9523 ± 0.0004 |
+| **Current Best** | SoftVoting XGB/LGB/CatBoost ensemble — CV ROC-AUC 0.95521 ± 0.00042 |
 
 ---
 
@@ -43,7 +43,7 @@
 | `notebooks/01_eda_exploration.ipynb` | Var (Task 1) |
 | `notebooks/02_feature_engineering.ipynb` | Var (Task 4 preprocessing + Task 5 feature engineering; executed) |
 | `notebooks/03_baseline_models.ipynb` | Var (Task 6 baseline models; executed) |
-| `notebooks/04_ensemble_experiments.ipynb` | Var (Task 7 advanced ensemble; smoke-executed with `ENSEMBLE_FAST_MODE=1`) |
+| `notebooks/04_ensemble_experiments.ipynb` | Var (Task 7 advanced ensemble; full-data executed with 5-fold CV) |
 | `notebooks/05_stacking_meta_learner.ipynb` | Var (Task 8 stacking/meta-learner; smoke-executed with `STACKING_FAST_MODE=1`) |
 | `notebooks/06_submission_generation.ipynb` | Var (Task 9 submission generation; executed) |
 | `src/preprocessing.py` | Var (Task 4) |
@@ -62,7 +62,7 @@
 | `reports/target_class_balance.csv`, `target_balance_summary.csv`, `stratified_fold_balance.csv`, `target_distribution.png` | Var (Task 3) |
 | `reports/engineered_feature_rationale.csv`, `engineered_feature_distributions.png`, `feature_importance.csv`, `feature_importance.png` | Var (Task 5) |
 | `reports/baseline_results.csv`, `baseline_fold_metrics.csv`, `roc_*.png`, `confusion_matrix_*.csv` | Var (Task 6) |
-| `reports/baseline_advanced_cv_summary.csv`, `ensemble_tuning_results.json`, `tuned_advanced_cv_summary.csv`, `ensemble_advanced_cv_summary.csv`, `ensemble_experiment_summary.csv`, `task7_ensemble_submission_probabilities.csv` | Var (Task 7 smoke execution artifacts) |
+| `reports/baseline_advanced_cv_summary.csv`, `ensemble_tuning_results.json`, `tuned_advanced_cv_summary.csv`, `ensemble_advanced_cv_summary.csv`, `ensemble_experiment_summary.csv`, `task7_ensemble_submission_probabilities.csv` | Var (Task 7 full-data 5-fold execution artifacts; best `ensemble_SoftVoting_XGB_LGB_CB` ROC-AUC 0.95521 ± 0.00042) |
 | `reports/stacking_base_oof_auc.csv`, `stacking_base_correlation.csv`, `stacking_meta_learner_summary.csv`, `stacking_comparison.png`, `task8_stacking_test_probabilities.csv` | Var (Task 8 smoke execution artifacts) |
 | `data/submissions/submission_advanced_ensemble_smoke_20260515_102828.csv`, `submission_stacking_smoke_20260515_102828.csv`, `submission_blend_advanced_stacking_smoke_20260515_102828.csv` | Var (Task 9 validated Kaggle-format candidates) |
 | `reports/submission_validation_summary.csv`, `reports/submission_generation_metadata_20260515_102828.json` | Var (Task 9 validation/metadata artifacts) |
@@ -70,9 +70,15 @@
 
 ---
 
+## Task 7 notu
+
+Full-data execution (`ENSEMBLE_FAST_MODE=0`, 5-fold CV) sonucunda en iyi model `ensemble_SoftVoting_XGB_LGB_CB` oldu (CV ROC-AUC 0.95521 ± 0.00042). Bu run, önceki smoke Task 7 artefaktlarının yerini alır ve current best olarak baseline RandomForest sonucunu geçti.
+
+---
+
 ## Task 8 notu
 
-Smoke execution (`STACKING_FAST_MODE=1`, 2,000 stratified rows, 3-fold CV) sonucunda en iyi meta-learner `LogisticRegression` oldu (CV ROC-AUC 0.94545 ± 0.01335). En iyi base OOF model `CatBoost` idi (ROC-AUC 0.94600); stacking smoke sonucunda fark -0.00055 oldu. Bu nedenle submission seçimi öncesinde full-data Task 8 run önerilir; current best hâlâ Task 6 RandomForest baseline olarak bırakıldı.
+Smoke execution (`STACKING_FAST_MODE=1`, 2,000 stratified rows, 3-fold CV) sonucunda en iyi meta-learner `LogisticRegression` oldu (CV ROC-AUC 0.94545 ± 0.01335). En iyi base OOF model `CatBoost` idi (ROC-AUC 0.94600); stacking smoke sonucunda fark -0.00055 oldu. Task 7 full-data rerun sonrasında current best `ensemble_SoftVoting_XGB_LGB_CB` olarak güncellendi; final Kaggle yüklemesi öncesinde full-data Task 8 run hâlâ önerilir.
 
 ---
 
