@@ -144,3 +144,27 @@
 
 **Telemetry**: CPU, RAM, disk, process memory, and training duration logged to MLflow experiment `task_7_advanced_ensemble_models`.
 
+
+
+### Experiment 008: Stacking Meta-Learner (Task 8)
+
+**Timestamp**: 2026-05-15T09:45:32+03:00
+**Notebook**: `notebooks/05_stacking_meta_learner.ipynb`
+**Base Learners**: XGBoost, LightGBM, CatBoost, RandomForest
+**Meta-Learners Tested**: LogisticRegression, XGBoost, RandomForest
+**Validation**: Stratified 3-fold CV, ROC-AUC primary metric, seed 42
+**Fast Mode**: True
+**Smoke Sample Rows**: 2000
+
+**Best Base OOF Result**: `CatBoost` — ROC-AUC `0.94600`
+**Best Meta-Learner**: `LogisticRegression` — CV ROC-AUC `0.94545 ± 0.01335`
+**Stacking Improvement vs Best Base**: `-0.00055` (`-0.058%`)
+
+**Artifacts**:
+- `reports/stacking_base_oof_auc.csv`
+- `reports/stacking_base_correlation.csv`
+- `reports/stacking_meta_learner_summary.csv`
+- `reports/stacking_comparison.png`
+- `reports/task8_stacking_test_probabilities.csv`
+
+**Telemetry**: CPU, RAM, disk, process memory, and duration metrics logged to MLflow experiment `task_8_stacking_meta_learner`.

@@ -1364,7 +1364,7 @@ git commit -m "feat: advanced ensemble models with system monitoring (CPU, RAM, 
 **Files:**
 - Create: `notebooks/05_stacking_meta_learner.ipynb`
 
-- [ ] **Step 1: Build stacking pipeline**
+- [x] **Step 1: Build stacking pipeline**
 
 ```python
 # notebooks/05_stacking_meta_learner.ipynb
@@ -1414,7 +1414,7 @@ print("\nMeta-features sample:")
 print(meta_features_train.head())
 ```
 
-- [ ] **Step 2: Train meta-learner**
+- [x] **Step 2: Train meta-learner**
 
 ```python
 # notebooks/05_stacking_meta_learner.ipynb (continued)
@@ -1502,7 +1502,7 @@ with mlflow.start_run(run_name="best_meta_learner"):
 best_meta_learner.fit(meta_features_train, train_y)
 ```
 
-- [ ] **Step 3: Evaluate stacking ensemble performance**
+- [x] **Step 3: Evaluate stacking ensemble performance**
 
 ```python
 # notebooks/05_stacking_meta_learner.ipynb (continued)

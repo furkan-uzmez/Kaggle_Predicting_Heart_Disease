@@ -9,10 +9,10 @@
 
 | Metrik | Değer |
 |--------|--------|
-| **Şu anki görev** | Task 8 — Stacking & meta-learner |
-| **Tamamlanan görevler** | 8 / 11 (Task 0, Task 1, Task 2, Task 3, Task 4, Task 5, Task 6, Task 7) |
-| **Kalan görevler** | 3 (Task 8–10) |
-| **Kabaca ilerleme** | ~73% |
+| **Şu anki görev** | Task 9 — Submission generation |
+| **Tamamlanan görevler** | 9 / 11 (Task 0, Task 1, Task 2, Task 3, Task 4, Task 5, Task 6, Task 7, Task 8) |
+| **Kalan görevler** | 2 (Task 9–10) |
+| **Kabaca ilerleme** | ~82% |
 | **Current Best** | RandomForestClassifier baseline — CV ROC-AUC 0.9523 ± 0.0004 |
 
 ---
@@ -29,7 +29,7 @@
 | Phase 2 | **Task 5** | Feature engineering | Done |
 | Phase 3 | **Task 6** | Baseline modeller | Done |
 | Phase 4 | **Task 7** | Ensemble (XGB/LGB/CB) | Done |
-| Phase 5 | **Task 8** | Stacking & meta-learner | Todo |
+| Phase 5 | **Task 8** | Stacking & meta-learner | Done (smoke validation; full run recommended before submission) |
 | Phase 6 | **Task 9** | Submission üretimi | Todo |
 | Phase 6 | **Task 10** | İteratif iyileştirme | Todo |
 
@@ -44,12 +44,15 @@
 | `notebooks/02_feature_engineering.ipynb` | Var (Task 4 preprocessing + Task 5 feature engineering; executed) |
 | `notebooks/03_baseline_models.ipynb` | Var (Task 6 baseline models; executed) |
 | `notebooks/04_ensemble_experiments.ipynb` | Var (Task 7 advanced ensemble; smoke-executed with `ENSEMBLE_FAST_MODE=1`) |
-| `notebooks/05_…` … `06_…` | Yok → Task 8–9 |
+| `notebooks/05_stacking_meta_learner.ipynb` | Var (Task 8 stacking/meta-learner; smoke-executed with `STACKING_FAST_MODE=1`) |
+| `notebooks/06_submission_generation.ipynb` | Yok → Task 9 |
 | `src/preprocessing.py` | Var (Task 4) |
 | `src/features.py` | Var (Task 5 feature engineering) |
 | `src/models.py`, `src/validation.py` | Var (Task 6; Task 7 advanced registry XGBoost/LightGBM/CatBoost) |
+| `src/stacking.py` | Var (Task 8 leakage-safe OOF stacking utilities) |
 | `src/submission.py` | Yok → Task 9 |
 | `tests/test_preprocessing.py`, `tests/test_features.py`, `tests/test_models_validation.py` | Var (Task 4–6 unit/integration tests) |
+| `tests/test_stacking.py` | Var (Task 8 stacking unit/integration tests) |
 | `data/processed/train_X_processed.csv`, `test_X_processed.csv`, `train_y.csv` | Var (Task 4; notebook execution output) |
 | `data/processed/train_X_engineered.csv`, `test_X_engineered.csv` | Var (Task 5; 28 engineered features) |
 | `reports/feature_distributions.png`, `categorical_target_rates.png`, `correlation_matrix.png`, `target_correlation_ranked.png` | Var (Task 2) |
@@ -59,13 +62,20 @@
 | `reports/engineered_feature_rationale.csv`, `engineered_feature_distributions.png`, `feature_importance.csv`, `feature_importance.png` | Var (Task 5) |
 | `reports/baseline_results.csv`, `baseline_fold_metrics.csv`, `roc_*.png`, `confusion_matrix_*.csv` | Var (Task 6) |
 | `reports/baseline_advanced_cv_summary.csv`, `ensemble_tuning_results.json`, `tuned_advanced_cv_summary.csv`, `ensemble_advanced_cv_summary.csv`, `ensemble_experiment_summary.csv`, `task7_ensemble_submission_probabilities.csv` | Var (Task 7 smoke execution artifacts) |
-| `reports/experiment_log.md` | Var (Task 4 preprocessing + Task 5 feature engineering + Task 6 baseline + Task 7 smoke kaydı) |
+| `reports/stacking_base_oof_auc.csv`, `stacking_base_correlation.csv`, `stacking_meta_learner_summary.csv`, `stacking_comparison.png`, `task8_stacking_test_probabilities.csv` | Var (Task 8 smoke execution artifacts) |
+| `reports/experiment_log.md` | Var (Task 4 preprocessing + Task 5 feature engineering + Task 6 baseline + Task 7 smoke + Task 8 smoke kaydı) |
+
+---
+
+## Task 8 notu
+
+Smoke execution (`STACKING_FAST_MODE=1`, 2,000 stratified rows, 3-fold CV) sonucunda en iyi meta-learner `LogisticRegression` oldu (CV ROC-AUC 0.94545 ± 0.01335). En iyi base OOF model `CatBoost` idi (ROC-AUC 0.94600); stacking smoke sonucunda fark -0.00055 oldu. Bu nedenle submission seçimi öncesinde full-data Task 8 run önerilir; current best hâlâ Task 6 RandomForest baseline olarak bırakıldı.
 
 ---
 
 ## Sonraki adım
 
-1. **Task 8:** `implemantation_plan.md` içindeki stacking/meta-learner adımı.
+1. **Task 9:** `src/submission.py` ve `notebooks/06_submission_generation.ipynb` ile submission üretimi.
 
 ---
 
