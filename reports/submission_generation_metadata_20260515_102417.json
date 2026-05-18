@@ -1,0 +1,14 @@
+{
+  "timestamp": "20260515_102417",
+  "source_artifacts": {
+    "advanced_ensemble_smoke": "reports/task7_ensemble_submission_probabilities.csv",
+    "stacking_smoke": "reports/task8_stacking_test_probabilities.csv"
+  },
+  "created_submissions": {
+    "advanced_ensemble_smoke": "data/submissions/submission_advanced_ensemble_smoke_20260515_102417.csv",
+    "stacking_smoke": "data/submissions/submission_stacking_smoke_20260515_102417.csv",
+    "blend_advanced_stacking_smoke": "data/submissions/submission_blend_advanced_stacking_smoke_20260515_102417.csv"
+  },
+  "validation_summary": "reports/submission_validation_summary_20260515_102417.csv",
+  "note": "Candidates are generated from Task 7/8 smoke artifacts; run full-data Task 7/8 before final leaderboard upload if required."
+}

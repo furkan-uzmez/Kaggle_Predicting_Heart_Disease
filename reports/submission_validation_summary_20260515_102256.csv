@@ -1,0 +1,4 @@
+candidate,row_count,column_order,ids_match_test,probabilities_min,probabilities_max,probabilities_mean,output_path
+advanced_ensemble_smoke,270000,"id,Heart Disease",True,0.0008599581477359,0.9996431671478988,0.4370239228707011,/home/furkan/Projects/Kaggle_Predicting_Heart_Disease/data/submissions/submission_advanced_ensemble_smoke_20260515_102256.csv
+stacking_smoke,270000,"id,Heart Disease",True,0.0304360518316881,0.9669998115642656,0.43719608815251637,/home/furkan/Projects/Kaggle_Predicting_Heart_Disease/data/submissions/submission_stacking_smoke_20260515_102256.csv
+blend_advanced_stacking_smoke,270000,"id,Heart Disease",True,0.0162485238331573,0.9831308122077256,0.4371100055116087,/home/furkan/Projects/Kaggle_Predicting_Heart_Disease/data/submissions/submission_blend_advanced_stacking_smoke_20260515_102256.csv

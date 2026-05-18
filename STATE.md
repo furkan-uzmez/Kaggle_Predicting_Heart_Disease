@@ -46,6 +46,7 @@
 | `notebooks/04_ensemble_experiments.ipynb` | Var (Task 7 advanced ensemble; full-data executed with 5-fold CV) |
 | `notebooks/05_stacking_meta_learner.ipynb` | Var (Task 8 stacking/meta-learner; smoke-executed with `STACKING_FAST_MODE=1`) |
 | `notebooks/06_submission_generation.ipynb` | Var (Task 9 submission generation; executed) |
+| `notebooks/07_kaggle_eda_features_ensemble.ipynb` | Var (Kaggle upload notebook: compact leak-safe EDA + train-only feature engineering + XGBoost/LightGBM/CatBoost soft-voting ensemble + `submission.csv` generation) |
 | `src/preprocessing.py` | Var (Task 4) |
 | `src/features.py` | Var (Task 5 feature engineering) |
 | `src/models.py`, `src/validation.py` | Var (Task 6; Task 7 advanced registry XGBoost/LightGBM/CatBoost) |
@@ -87,6 +88,12 @@ Smoke execution (`STACKING_FAST_MODE=1`, 2,000 stratified rows, 3-fold CV) sonuc
 ## Task 9 notu
 
 Submission generation tamamlandı. `notebooks/06_submission_generation.ipynb` başarıyla execute edildi ve `src/submission.py` üzerinden üç Kaggle-format smoke aday üretildi: advanced ensemble smoke, stacking smoke ve 50/50 blend. Ek olarak mevcut Task 7 full-data ensemble olasılık artefaktından (`reports/task7_ensemble_submission_probabilities.csv`) `data/submissions/submission_task7_full_data_ensemble_20260515_121408.csv` üretildi. Güncel Task 7 full-data validasyon özeti `reports/task7_full_data_submission_validation.csv` dosyasında. Bu full-data Task 7 adayında 270000 satır, `id,Heart Disease` kolon sırası, test ID sırası ve `[0, 1]` probability aralığı doğrulandı. Unit test komutu `.venv/bin/python -m pytest tests/test_submission.py` sonucu 5 passed. Task 8 çıktıları hâlâ smoke olduğu için final blend/stacking upload öncesinde full-data Task 8 run önerilir; yalnız Task 7 ensemble submission artık full-data artefaktından üretilmiştir.
+
+---
+
+## Kaggle ana notebook notu
+
+`notebooks/07_kaggle_eda_features_ensemble.ipynb` Kaggle'a yüklenecek tek ana notebook olarak oluşturuldu. İçerik seçimi: 01 EDA'dan kısa leak-safe veri sözleşmesi, train-only kalite kontrolü, test şema uyumu, target balance/StratifiedKFold gerekçesi ve en güçlü feature sinyalleri; 02 feature engineering'den train-only preprocessing + deterministik engineered feature üretimi; 04 ensemble training'den XGBoost/LightGBM/CatBoost 5-fold ROC-AUC değerlendirme, soft-voting ensemble final fit ve `/kaggle/working/submission.csv` üretimi. Notebook mevcut proje kodlarını değiştirmeden self-contained çalışacak şekilde yazıldı; Kaggle path'i `/kaggle/input/playground-series-s6e2` olarak ayarlı, local fallback yalnız smoke verification için mevcut.
 
 ---
 
