@@ -39,6 +39,7 @@
 
 | Beklenen (plan) | Durum |
 |-------------------|--------|
+| `README.md` | Var (project overview, setup, workflow, results, and artifact guide) |
 | `src/mlflow_utils.py`, `.mlflowignore` | Var (Task 0) |
 | `notebooks/01_eda_exploration.ipynb` | Var (Task 1) |
 | `notebooks/02_feature_engineering.ipynb` | Var (Task 4 preprocessing + Task 5 feature engineering; executed) |

@@ -10,3 +10,4 @@ __pycache__/
 mlruns
 data/
 kaggle_working/
+data
